@@ -1,6 +1,6 @@
 import React from "react";
 import {Link,NavLink} from "react-router-dom";
-import {ShoppingBag,Menu,X,Instagram} from "lucide-react";
+import {ShoppingBag,Menu,X} from "lucide-react";
 export function Header({count}) {
  const [open,setOpen]=React.useState(false);
  return <header className="site-header"><Link className="logo" to="/">LUMORA<sup>®</sup></Link><nav className={open?"site-nav nav-open":"site-nav"}><NavLink to="/boutique" onClick={()=>setOpen(false)}>Boutique</NavLink><NavLink to="/studio" onClick={()=>setOpen(false)}>Le studio</NavLink><NavLink to="/contact" onClick={()=>setOpen(false)}>Contact</NavLink></nav><div className="header-actions"><Link className="bag-link" to="/panier"><ShoppingBag size={17}/> Panier ({count})</Link><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-label="Ouvrir le menu">{open?<X/>:<Menu/>}</button></div></header>
